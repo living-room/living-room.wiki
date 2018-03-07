@@ -2,12 +2,15 @@ Notes
 3-1-2018
 
 ## Questions
-* I have a sensor, how do I share it?
-* What info is there?
-* How do I get the info?
+- [ ] I have a sensor, how do I share it?
+- [ ] What info is there?
+- [ ] How do I get the info?
 
 ## Answers
+- [x] I have a sensor, how do I share it?
 You can query the database either through a js api (room-client), or directly through the available protocols in room-server. Here we'll work through how to use room-client. If you want to share a visualizer/sensor, to get started you can add your code to the examples folder in room-client (see particles).
+- [ ] What info is there?
+- [ ] How do I get the info?
 
 ### Steps
 Install the codebase:
