@@ -29,8 +29,10 @@ If you look in the index.html file, it is expecting that you are running the roo
 
 If you want to run room-server locally, do
 
-```cd ~/research/room-server
+```
+cd ~/research/room-server
 yarn install
-node server```
+node server
+```
 
 
