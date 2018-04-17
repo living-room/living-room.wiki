@@ -1,10 +1,10 @@
-LIVING ROOM BASICS
+# LIVING ROOM BASICS
 
 Living Room is a programmable space at Recurse Center.  <language goes here describing the biggest and most exciting goals, intentions and possibilities of the project>  Think of it as a protocol that can be used to create collaborative games, experiments in physical computing, magical real-world data visualizations and just about anything else you can think of.
 
 At any given moment, Living Room’s coherence is defined only by the communication and collaboration of the people who are programming the space. 
 
-To start hacking the room, there are just two concepts to understand:  FACTS and PROCESSES.
+To start hacking the room, there are just two concepts to understand:  *FACTS* and *PROCESSES*.
 
 Let’s talk about facts first.  At the center of our universe is a database of strings.  We call these strings facts.  A fact can be any length and it can contain any information that you’d like.  A fact is basically just a sentence.  It’s a collection of words intended to express an idea.  
 
@@ -16,41 +16,53 @@ What’s more, anyone is allowed to search for a fact in the database.  When you
 
 Here are some example assertions:
 
+```js
 assert(‘noah is a person at recurse center’)
 assert(‘whiskers is a cat at (0.51, 0.40)’)
 assert(‘socks is a cat at (0.72, 0.11)’)
 assert(‘there is a mouse at (0.20, 0.85)’)
 assert(‘whiskers is hungry’)
+```
 
 Maybe you’re wondering:  What are those numbers in parentheses, like (0.51, 0.40)?  Good question.  They’re normalized screen coordinates, because facts often describe something that we’d like to output to a projected screen in the room.
 
 Here are some example retractions:
 
+```js
 retract(‘noah is a person at recurse center’)
 retract(‘whiskers is a cat at (0.51, 0.40)’)
 retract(‘socks is a cat at (0.72, 0.11)’)
 retract(‘there is a mouse at (0.20, 0.85)’)
 retract(‘whiskers is hungry’)
+```
 
 Performing a select is just a bit more complicated.  Selecting on a string will return all facts in the database that match it, like so:
 
+```js
 select(‘noah is a person at recurse center’)
+```
 
 But you can also use variables to match on any word at a given position in a fact and bind the resultant values in the return object:
 
+```js
 select(‘$personName is a person at recurse center’)
 select(‘$animalName is a $animalType at ($x, $y)’)
 select(‘$who is hungry’)
+```
 
 And there’s one more tool at your disposal:  The wildcard. Like a variable, the wildcard will match on any word at a given position, but it will not bind the word’s value in the return object.  To insert a wildcard, just use the $ symbol:
 
+```js
 select(‘$ is a $ at $’)
 select(‘$ is a $animalType at ($, $)’)
 select(‘$ is $feeling’)
+```
 
 So that’s FACTS.  
 
-Now let’s move on to the other half of our universe:  PROCESSES.  
+Now let’s move on to the other half of our universe:  
+
+# PROCESSES
 
 Processes are programs that consume facts and do things with them.  Processes often perform some small transformation on a fact, or control some behavior of an element in a fact, or use information contained within a fact to do something cool.  Consider the following hypothetical processes:
 
